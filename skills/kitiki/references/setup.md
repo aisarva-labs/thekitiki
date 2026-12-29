@@ -4,6 +4,8 @@ Needed: an agent, Blender 5, ffmpeg, Python 3.9 or newer. Nothing else: no Pytho
 
 **For the agent.** From the repository root, run `python3 skills/kitiki/scripts/doctor.py --no-draw` first. On Windows use `py` for `python3`. It names what is missing and the command for this computer; this page is for what it cannot know. Before anything is installed, tell the person in one message what will be installed, how big it is, what it costs (nothing) and what the computer will manage (`computer-and-cost.md`), and wait for a yes. Commands with `sudo`, and the installer of Homebrew, ask for the computer's password: the person types those into their own terminal, never into the chat. Afterwards replace `--no-draw` with `--film` to make a six-second demo with a hum in place of narration. Use a working folder where `films/first-film/` is empty or absent. The same command resumes a marked demo.
 
+Without a screen or graphics chip, use `--engine cycles` with the doctor (including `--film`) and with `film.py rough` and `film.py final`. This draws and composites on the processor and skips the EEVEE test.
+
 The workflow in `.github/workflows/check.yml` covers Windows, macOS and Linux. Only macOS has been tested by hand.
 
 ## No Python yet
@@ -53,7 +55,7 @@ sudo pacman -S ffmpeg python                 # Arch
 - **Do not take Blender from `apt`:** Ubuntu 24.04 has 4.0 there, 22.04 has 3.0. Ubuntu 26.04 has 5.0, which should do.
 - **No snap:** take the `.tar.xz` of Blender 5.2 LTS from https://www.blender.org/download/lts/ and unpack it in the home folder; `~/blender*/` is searched.
 - **Fedora:** its own `ffmpeg-free` cannot write H.264. Switch on RPM Fusion (https://rpmfusion.org/Configuration), then `sudo dnf swap ffmpeg-free ffmpeg --allowerasing`.
-- A server without a screen draws on the processor.
+- If Blender reports a missing shared library on Debian or Ubuntu, install just the one it names. For `libEGL.so.1` use `sudo apt-get install libegl1`, for `libGL.so.1` use `sudo apt-get install libgl1`. These are libraries, not graphics drivers.
 
 Sources: api.snapcraft.io (blender, channel 5.2lts: 5.2.6, classic), packages.ubuntu.com, rpmfusion.org/Howto/Multimedia.
 
@@ -84,6 +86,6 @@ Set `DISABLE_TELEMETRY=1` before running `npx skills` to turn off its usage repo
 | What you see | What it is |
 |---|---|
 | Windows: "ffmpeg is not recognized" right after installing it | an old window: open a new one |
-| The doctor says "on the processor" although there is a graphics chip | the driver of the chip's maker is missing or old. A remote desktop or a virtual machine also hides the chip |
+| The doctor says "on the processor" in automatic mode although there is a graphics chip | the driver of the chip's maker is missing or old. A remote desktop or a virtual machine also hides the chip |
 | Mac: "Blender is damaged" or "cannot be opened" | an unfinished download: delete it and load it again from blender.org |
 | Blender starts, the test picture never ends | too little free memory: close the browser, look with `doctor.py --no-draw` |

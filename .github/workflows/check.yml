@@ -65,7 +65,6 @@ jobs:
           "$PY" skills/kitiki/scripts/doctor.py --engine cycles --anyway --film
 
       - name: Status of that film
-        if: always()
         shell: bash
         run: |
           PY=$(command -v python3 || command -v python)

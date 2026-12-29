@@ -107,19 +107,30 @@ def blender_places():
     return list(dict.fromkeys(found + [p for p in [shutil.which("blender")] if p]))
 
 
+def library_fix(text):
+    for library, package in (("libEGL.so.1", "libegl1"), ("libGL.so.1", "libgl1")):
+        if library in text and ("cannot open shared object file" in text or "Couldn't open " + library in text):
+            return f"missing {library}. On Debian or Ubuntu: sudo apt-get install {package}"
+    return None
+
+
 def look_blender():
     """(path, version) or None."""
     if intel_mac():
         fix("this Mac has an Intel processor; Blender 5 needs an Apple chip (M1 or newer)", "use another computer: references/computer-and-cost.md")
         return None
-    found = []
+    found, missing = [], None
     for path in blender_places():
-        v = re.search(r"Blender (\d+)\.(\d+)", said([path, "--version"]) or "")
+        text = said([path, "--version"]) or ""
+        missing = missing or library_fix(text)
+        v = re.search(r"Blender (\d+)\.(\d+)", text)
         if v:
             found.append(((int(v[1]), int(v[2])), path))
     if not found:
         named = os.environ.get("BLENDER")
-        if named:
+        if missing:
+            fix("Blender cannot start", missing)
+        elif named:
             fix(f"the variable BLENDER names {named}, and that does not start", "correct the variable or remove it")
         else:
             fix("Blender is not here", get_blender())
@@ -277,8 +288,13 @@ def test_picture(blender, extra):
     began = time.time()
     got, text = draw(blender, "preview", 72, 72, ["--samples", str(PROBE), *extra], 1200)
     if not got:
-        fix("Blender starts but does not draw: " + text.replace("\n", "\n        "),
-            "update the driver of the graphics chip, start the computer again, run this again. If it stays, rerun with --engine cycles")
+        how = library_fix(text)
+        if not how:
+            if "cycles" in extra or "Cycles on the processor" in text:
+                how = "the processor was already selected. Check the Blender error above and the version in references/setup.md"
+            else:
+                how = "try --engine cycles to skip the graphics chip and draw on the processor"
+        fix("Blender starts but does not draw: " + text.replace("\n", "\n        "), how)
         return None
     engine, each = got
     if engine == "cycles":

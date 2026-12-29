@@ -74,6 +74,7 @@ def settings(scene, engine, size, kind, samples=None, threads=0):
     kind = "still" if kind == "still" else size
     if engine == "cycles":
         r.engine, c = "CYCLES", scene.cycles
+        r.compositor_device = "CPU"  # Blender 5.2 defaults to GPU for the finish, independently of Cycles.
         c.device, c.samples, c.use_adaptive_sampling, c.adaptive_threshold = "CPU", samples or CYCLES[kind], True, .03
         c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
         c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces = 6, 2, 3, 24
