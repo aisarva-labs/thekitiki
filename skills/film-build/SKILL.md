@@ -47,7 +47,7 @@ A changed file is not yet a changed shot. When the scene file, the kit, the timi
 | as PNG | about 2.4 GB (measured 1.7 MB a picture; grain and leaves make it more) |
 | as finished shots, what `film.py` keeps | about 0.2 GB |
 
-Each finished shot goes into a nearly lossless file (`renders/full/s02.mp4`, CRF 10). Kitiki then removes the frames it drew. So the disk needs room for the pictures of the longest shot only, and a restart still loses nothing. `--keep-pictures` keeps them. Use `clean` for recorded outputs only. Unrecorded files, including older renders and imported pictures, stay in place.
+Each finished shot goes into a nearly lossless file (`renders/full/s02.mp4`, CRF 10). The Kitiki then removes the frames it drew. So the disk needs room for the pictures of the longest shot only, and a restart still loses nothing. `--keep-pictures` keeps them. Use `clean` for recorded outputs only. Unrecorded files, including older renders and imported pictures, stay in place.
 
 ## Pictures made elsewhere
 

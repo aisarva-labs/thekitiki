@@ -1,4 +1,4 @@
-# Kitiki
+# The Kitiki
 
 Open-source skills that let a coding agent make 3D explainer videos. Give it a topic. It finds the story, has the facts checked by a second agent, times the voice, builds the world in Blender, watches its own film and repairs it.
 
@@ -12,12 +12,12 @@ Three shots of the [example](examples/tower-crane). Everything in them is made b
 
 Tell your agent:
 
-> Install the Kitiki skills from github.com/aisarva-labs/Kitiki. Then check whether my computer is ready.
+> Install The Kitiki skills from github.com/aisarva-labs/thekitiki. Then check whether my computer is ready.
 
 With Node.js (including npm and npx) and Git installed, run this in your project. Select all six skills for your agent.
 
 ```sh
-npx skills add aisarva-labs/Kitiki
+npx skills add aisarva-labs/thekitiki
 ```
 
 Or download the repository and open it in your agent. From the repository root, check your computer with Python 3.9 or newer. On Windows, use `py` in place of `python3`.
@@ -55,7 +55,7 @@ The [tower crane example](examples/tower-crane) includes the script, fact-check 
 
 ## What to expect
 
-Kitiki checks the script and timing files and looks for jumps between shots. A person reviews the story, three stills and the rough cut.
+The Kitiki checks the script and timing files and looks for jumps between shots. A person reviews the story, three stills and the rough cut.
 
 ## Licence
 

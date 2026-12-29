@@ -28,7 +28,7 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]        # the folder in which the skills stand side by side
 NAMES = ("kitiki", "story", "voice-timing", "blender-world", "film-build", "film-review")
-ADD = "npx skills add aisarva-labs/Kitiki"
+ADD = "npx skills add aisarva-labs/thekitiki"
 SYSCTL = "/usr/sbin/sysctl"
 MAC, WIN = sys.platform == "darwin", os.name == "nt"
 PROBE = 4                                           # samples of the test picture on the processor
@@ -355,7 +355,7 @@ def first_film(blender, ffmpeg, drawn, threads):
         except (OSError, ValueError):
             brief = None
         if folder.is_symlink() or done.is_symlink() or not isinstance(brief, dict) or brief.get("kitiki_demo") is not True:
-            fix(f"{folder} is not a Kitiki demo. Nothing was changed.", "Run the demo from a different working folder.")
+            fix(f"{folder} is not a demo from The Kitiki. Nothing was changed.", "Run the demo from a different working folder.")
             return
         fps = brief["fps"]
     else:
@@ -398,7 +398,7 @@ def main():
     a = ap.parse_args()
     system = f"Windows {platform.release()}" if WIN else f"macOS {platform.mac_ver()[0]}" if MAC else f"Linux ({platform.freedesktop_os_release().get('PRETTY_NAME', '')})" \
         if hasattr(platform, "freedesktop_os_release") and Path("/etc/os-release").exists() else platform.system()
-    print(f"Kitiki doctor on {system}, {platform.machine()}\n")
+    print(f"The Kitiki doctor on {system}, {platform.machine()}\n")
     look_python()
     blender, ffmpeg = look_blender(), look_ffmpeg()
     look_disk(Path.cwd())

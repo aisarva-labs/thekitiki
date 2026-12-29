@@ -5,7 +5,7 @@ license: GPL-3.0-or-later
 compatibility: Needs Python 3.9+, Blender 5 (made with 5.2) and ffmpeg; scripts/doctor.py checks them. Works with the skills story, voice-timing, blender-world, film-build and film-review beside it. Made on macOS; Windows and Linux are not tested by hand yet.
 ---
 
-# Kitiki
+# The Kitiki
 
 Commands start at the repository root. For installed skills, use the installed path to each `scripts/` folder. Keep `films/x` in your working folder and replace `x` with the film name. On Windows use `py` for `python3`.
 

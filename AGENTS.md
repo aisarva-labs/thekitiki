@@ -1,4 +1,4 @@
-# Kitiki, for agents
+# The Kitiki, for agents
 
 This repository holds skills for making upright 3D explainer videos with Blender.
 
