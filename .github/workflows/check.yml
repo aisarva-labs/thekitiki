@@ -62,13 +62,13 @@ jobs:
         run: |
           python3 --version || python --version
           PY=$(command -v python3 || command -v python)
-          "$PY" skills/kitiki/scripts/doctor.py --engine cycles --anyway --film
+          "$PY" skills/thekitiki/scripts/doctor.py --engine cycles --anyway --film
 
       - name: Status of that film
         shell: bash
         run: |
           PY=$(command -v python3 || command -v python)
-          "$PY" skills/kitiki/scripts/status.py films/first-film || test $? -eq 1
+          "$PY" skills/thekitiki/scripts/status.py films/first-film || test $? -eq 1
 
       - uses: actions/upload-artifact@v7
         if: always()

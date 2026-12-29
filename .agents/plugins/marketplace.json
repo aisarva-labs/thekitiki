@@ -1,11 +1,11 @@
 {
-  "name": "kitiki",
+  "name": "thekitiki",
   "interface": {
     "displayName": "The Kitiki"
   },
   "plugins": [
     {
-      "name": "kitiki",
+      "name": "thekitiki",
       "source": {
         "source": "url",
         "url": "https://github.com/aisarva-labs/thekitiki.git"

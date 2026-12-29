@@ -2,7 +2,7 @@
 
 Needed: an agent, Blender 5, ffmpeg, Python 3.9 or newer. Nothing else: no Python packages, no Blender add-ons, no key.
 
-**For the agent.** From the repository root, run `python3 skills/kitiki/scripts/doctor.py --no-draw` first. On Windows use `py` for `python3`. It names what is missing and the command for this computer; this page is for what it cannot know. Before anything is installed, tell the person in one message what will be installed, how big it is, what it costs (nothing) and what the computer will manage (`computer-and-cost.md`), and wait for a yes. Commands with `sudo`, and the installer of Homebrew, ask for the computer's password: the person types those into their own terminal, never into the chat. Afterwards replace `--no-draw` with `--film` to make a six-second demo with a hum in place of narration. Use a working folder where `films/first-film/` is empty or absent. The same command resumes a marked demo.
+**For the agent.** From the repository root, run `python3 skills/thekitiki/scripts/doctor.py --no-draw` first. On Windows use `py` for `python3`. It names what is missing and the command for this computer; this page is for what it cannot know. Before anything is installed, tell the person in one message what will be installed, how big it is, what it costs (nothing) and what the computer will manage (`computer-and-cost.md`), and wait for a yes. Commands with `sudo`, and the installer of Homebrew, ask for the computer's password: the person types those into their own terminal, never into the chat. Afterwards replace `--no-draw` with `--film` to make a six-second demo with a hum in place of narration. Use a working folder where `films/first-film/` is empty or absent. The same command resumes a marked demo.
 
 Without a screen or graphics chip, use `--engine cycles` with the doctor (including `--film`) and with `film.py rough` and `film.py final`. This draws and composites on the processor and skips the EEVEE test.
 
@@ -74,10 +74,10 @@ Install all six together. Use one method per project.
 | Method | Steps |
 |---|---|
 | Skills CLI | Install Node.js with npm and Git. Run `npx skills add aisarva-labs/thekitiki` and select all six skills. For a local copy use `npx skills add ./thekitiki` from its parent folder. |
-| [Claude Code](https://code.claude.com/docs/en/plugins/install) 2.1.275 or later | In a session, run `/plugin install kitiki --marketplace aisarva-labs/thekitiki`. |
-| [Codex](https://developers.openai.com/plugins/build/plugins) | Run `codex plugin marketplace add aisarva-labs/thekitiki`, then `codex plugin add kitiki@kitiki` if your CLI supports it. Otherwise select The Kitiki in the desktop Plugins Directory. |
+| [Claude Code](https://code.claude.com/docs/en/plugins/install) 2.1.275 or later | In a session, run `/plugin install thekitiki --marketplace aisarva-labs/thekitiki`. |
+| [Codex](https://developers.openai.com/plugins/build/plugins) | Run `codex plugin marketplace add aisarva-labs/thekitiki`, then `codex plugin add thekitiki@thekitiki` if your CLI supports it. Otherwise select The Kitiki in the desktop Plugins Directory. |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | From the repository root, run `gemini skills link ./skills --scope workspace`. Keep the folder in place. |
-| Manual | Open the downloaded repository and ask the agent to follow `skills/kitiki/SKILL.md`. |
+| Manual | Open the downloaded repository and ask the agent to follow `skills/thekitiki/SKILL.md`. |
 
 Set `DISABLE_TELEMETRY=1` before running `npx skills` to turn off its usage reports. The readiness check runs locally. If you choose Google speech, `speak.py` sends your script to Google. Use `--dry` to inspect the request offline.
 

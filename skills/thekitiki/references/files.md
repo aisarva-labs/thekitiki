@@ -4,7 +4,7 @@ One film lives in one folder, `films/<name>/`. Each step reads the files before 
 
 | File | Written by | Read by |
 |---|---|---|
-| `brief.json` | `kitiki` | all |
+| `brief.json` | `thekitiki` | all |
 | `story/` (notes, first drafts) | `story` | `story` |
 | `script.txt`, `facts.json` | `story` | `voice-timing`, `blender-world`, `film-review` |
 | `voice.wav`, `timing.json` | `voice-timing` | `blender-world`, `film-build` |

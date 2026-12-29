@@ -2,7 +2,7 @@
 """Shader nodes in short form: arithmetic on sockets, one shared noise picture, scanned surfaces with a fallback.
 
 The noise picture stands in for noise nodes: one texture read instead of six octaves of maths, and noise is most of a frame's time.
-Scans are optional. KITIKI_ASSETS names a folder with surface/<name>/albedo.jpg, height.png (or .jpg) and arm.jpg or
+Scans are optional. THEKITIKI_ASSETS names a folder with surface/<name>/albedo.jpg, height.png (or .jpg) and arm.jpg or
 roughness.jpg, names as in SCANS. A missing scan becomes noise in that scan's mean colour.
 """
 import os
@@ -11,7 +11,7 @@ from pathlib import Path
 import bpy
 import numpy as np
 
-ASSETS = Path(os.environ['KITIKI_ASSETS']).expanduser() if os.environ.get('KITIKI_ASSETS') else None
+ASSETS = Path(os.environ['THEKITIKI_ASSETS']).expanduser() if os.environ.get('THEKITIKI_ASSETS') else None
 
 
 def _rgb(c):

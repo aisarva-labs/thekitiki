@@ -1,5 +1,5 @@
 ---
-name: kitiki
+name: thekitiki
 description: Makes a whole upright 3D explainer film from a topic, in any language, on the person's own Windows, Mac or Linux computer - runs story, fact check, voice, 3D world, rough film, review, repair and final film in order, goes on where it stopped, and stops for the person's yes at three points. Also sets everything up - checks the computer, names what is missing and the command for it, says what it costs and how long it takes, makes a first small film. Use when someone wants an explainer video, reel or short about a topic, wants to go on with a film they began, asks where their film stands, or asks whether their computer is ready and what it costs.
 license: GPL-3.0-or-later
 compatibility: Needs Python 3.9+, Blender 5 (made with 5.2) and ffmpeg; scripts/doctor.py checks them. Works with the skills story, voice-timing, blender-world, film-build and film-review beside it. Made on macOS; Windows and Linux are not tested by hand yet.
@@ -17,9 +17,9 @@ You lead; the five other skills do the work. Everything passes through the film 
 
 | The person | Do |
 |---|---|
-| has never done this, asks about the computer or the cost | `python3 skills/kitiki/scripts/doctor.py --no-draw`, then `references/computer-and-cost.md`: its last part says how to answer. Exit 2 means the tools are present but drawing was skipped. Offer the test picture |
+| has never done this, asks about the computer or the cost | `python3 skills/thekitiki/scripts/doctor.py --no-draw`, then `references/computer-and-cost.md`: its last part says how to answer. Exit 2 means the tools are present but drawing was skipped. Offer the test picture |
 | wants a film | run the doctor once per computer. With permission, omit `--no-draw` to measure render time. Then follow the steps below |
-| comes back to a film | `python3 skills/kitiki/scripts/status.py films/x`, go on with the step it names |
+| comes back to a film | `python3 skills/thekitiki/scripts/status.py films/x`, go on with the step it names |
 | wants only one part | that skill alone |
 
 `references/setup.md` has the commands for every system. Ask before you install anything.
@@ -51,7 +51,7 @@ Take the rest without asking, and say what you took: 60 seconds, a viewer who kn
 
 `status.py` knows this order and checks what fits what: a script changed after the voice, shots that end before the film does, a review older than its film. Run it after every step and whenever you start again.
 
-**A, B and C are the only stops, and they are real ones.** Show the thing itself, say what you are unsure of, and ask one question. After a yes: `python3 skills/kitiki/scripts/status.py films/x --yes story` (`stills`, `rough`). A change reopens approval. Once a rough film exists, earlier stills approval stands. Review later scene changes in the rough film. If nobody is there to answer, do what does not depend on the answer, then stop and say so. Never write down a yes that nobody gave.
+**A, B and C are the only stops, and they are real ones.** Show the thing itself, say what you are unsure of, and ask one question. After a yes: `python3 skills/thekitiki/scripts/status.py films/x --yes story` (`stills`, `rough`). A change reopens approval. Once a rough film exists, earlier stills approval stands. Review later scene changes in the rough film. If nobody is there to answer, do what does not depend on the answer, then stop and say so. Never write down a yes that nobody gave.
 
 They stand where a "no" is cheap. Before A a line costs nothing; after it a new voice, new times and new pictures. B stands before hours of drawing, C before the longest ones.
 

@@ -75,4 +75,4 @@ The doctor measures the drawing times on the computer it runs on. A first film w
 
 ## Answer to "is my computer ready, and what will it cost me?"
 
-After permission to draw, run `python3 skills/kitiki/scripts/doctor.py` from the repository root, then answer in under 120 words: ready or not, and the one thing to repair first; how long a one-minute film draws here; what is free; what they pay at least and what they already have (they are talking to an agent, so perhaps the plan is there); the next small step. No list of every plan.
+After permission to draw, run `python3 skills/thekitiki/scripts/doctor.py` from the repository root, then answer in under 120 words: ready or not, and the one thing to repair first; how long a one-minute film draws here; what is free; what they pay at least and what they already have (they are talking to an agent, so perhaps the plan is there); the next small step. No list of every plan.

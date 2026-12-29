@@ -41,7 +41,7 @@
 | The cutaway looks like a box model | empty surroundings | add buildings or terrain to give the cutaway scale |
 | Parts seem to come from different boxes | each scene has its own model | one world at true size, several cameras |
 | Nobody understands a block, arc or arrow | it is explained by nothing in the picture | take it out, or show the real thing |
-| Granite looks like a kitchen counter | its grain is 6 mm, made for middle distance | a scan (`KITIKI_ASSETS`), chipped edges and dust when stone fills a third of the picture |
+| Granite looks like a kitchen counter | its grain is 6 mm, made for middle distance | a scan (`THEKITIKI_ASSETS`), chipped edges and dust when stone fills a third of the picture |
 | Two coupled things slide apart by a hand's breadth | each has its own keys | one parent and one coupling that can be seen |
 | New paint looks rusted through | `painted_metal` wears its edges, and a sheet thinner than 5 cm is all edge | `wear` below .05 on thin walls |
 | Water drawn as a band on the cut face looks like toothpaste | it lies before the ground, with even edges | `land.crack(..., to=x)`: the water lies in the cleft, dark air above it; keep `land.flow` for seepage seen from afar |

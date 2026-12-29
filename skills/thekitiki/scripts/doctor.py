@@ -27,7 +27,7 @@ import wave
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[2]        # the folder in which the skills stand side by side
-NAMES = ("kitiki", "story", "voice-timing", "blender-world", "film-build", "film-review")
+NAMES = ("thekitiki", "story", "voice-timing", "blender-world", "film-build", "film-review")
 ADD = "npx skills add aisarva-labs/thekitiki"
 SYSCTL = "/usr/sbin/sysctl"
 MAC, WIN = sys.platform == "darwin", os.name == "nt"
@@ -243,7 +243,7 @@ def look_skills():
 def draw(blender, size, first, last, extra, seconds):
     """Pictures of the example of blender-world. Returns (engine, seconds a picture) or None, and what was said."""
     world = SKILLS / "blender-world"
-    out = Path(tempfile.mkdtemp(prefix="kitiki-"))
+    out = Path(tempfile.mkdtemp(prefix="thekitiki-"))
     cmd = [sys.executable, str(world / "scripts/launch.py"), "run_scene", str(world / "examples/borewell.py"), "--seconds", "6",
            "--range", str(first), str(last), "--size", size, "--out", str(out), *extra]
     try:
@@ -354,7 +354,7 @@ def first_film(blender, ffmpeg, drawn, threads):
             brief = json.loads(done.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             brief = None
-        if folder.is_symlink() or done.is_symlink() or not isinstance(brief, dict) or brief.get("kitiki_demo") is not True:
+        if folder.is_symlink() or done.is_symlink() or not isinstance(brief, dict) or brief.get("thekitiki_demo") is not True:
             fix(f"{folder} is not a demo from The Kitiki. Nothing was changed.", "Run the demo from a different working folder.")
             return
         fps = brief["fps"]
@@ -371,7 +371,7 @@ def first_film(blender, ffmpeg, drawn, threads):
         (folder / "script.txt").write_text("\n".join(t for t, _, _ in LINES) + "\n", encoding="utf-8")
         shutil.copyfile(SKILLS / "blender-world" / "examples" / "borewell.py", folder / "world.py")
         hum(folder / "voice.wav")
-        done.write_text(json.dumps(dict(kitiki_demo=True, topic="How a drill finds water: the test film of the doctor", language="English", seconds=6, viewer="you",
+        done.write_text(json.dumps(dict(thekitiki_demo=True, topic="How a drill finds water: the test film of the doctor", language="English", seconds=6, viewer="you",
                                         voice="made", size=[1080, 1920], fps=fps, avoid=[], wish="see that everything works"), indent=1), encoding="utf-8")
     print(f"\nA first small film: {6 * fps} pictures, about {hours(6 * fps * each)}. It can be stopped; the same command goes on.", flush=True)
     if fps < 24:

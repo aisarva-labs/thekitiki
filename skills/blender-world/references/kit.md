@@ -4,7 +4,7 @@
 
 Metres, z up, the camera looks along +y. Colours are `'#rrggbb'` or linear `(r, g, b)`. `t` is always a **film second**. "frames" are frames of the current shot. Everything works without picture files.
 
-Put `__kitiki__ = True` at the top of helper files beside `world.py`. Blender reloads them on each build so a second build in the same process gets live materials.
+Put `__thekitiki__ = True` at the top of helper files beside `world.py`. Blender reloads them on each build so a second build in the same process gets live materials.
 
 ## timeline: the film clock
 
@@ -103,7 +103,7 @@ Use `cast` for smooth concrete with pores and optional formwork seams, `brushed`
 
 `water`, `molten`, `leaf(wind=…)` and `flow_glow` move by the **shot's** frame, not by film seconds, so their ripples start again at each shot. At a join that runs on, set the driver of the node "Value" to `clock.driver`; `ground.water` and `ground.flow` do so by themselves.
 
-**Scans, optional.** Set `KITIKI_ASSETS` to a folder with `surface/<name>/albedo.jpg`, `height.png` and `arm.jpg` (or `roughness.jpg`). Names, sizes and mean colours stand in `SCANS` in `kit/nodes.py`. Poly Haven and ambientCG have fitting CC0 surfaces. Without them each surface is noise in the scan's mean colour: right for middle distance, poor when it fills the picture.
+**Scans, optional.** Set `THEKITIKI_ASSETS` to a folder with `surface/<name>/albedo.jpg`, `height.png` and `arm.jpg` (or `roughness.jpg`). Names, sizes and mean colours stand in `SCANS` in `kit/nodes.py`. Poly Haven and ambientCG have fitting CC0 surfaces. Without them each surface is noise in the scan's mean colour: right for middle distance, poor when it fills the picture.
 
 ## mesh: many small shapes in one object
 

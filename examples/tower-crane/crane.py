@@ -13,7 +13,7 @@ from kit import materials
 from kit.mesh import Soup
 from kit.parts import beam, block, child, empty, hexhead, lathe, railing, truss
 
-__kitiki__ = True        # tells run_scene to load this file afresh for every shot
+__thekitiki__ = True        # tells run_scene to load this file afresh for every shot
 LEG = .9                 # half the mast's width, centre to centre of its legs
 PIECE = 4.               # height of one mast piece
 POST = 1.45              # half the cage's width

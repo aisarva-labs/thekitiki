@@ -99,7 +99,7 @@ def steps(film):
     if brief and not lacks:
         add("brief", DONE, "", "")
     else:
-        add("brief", BROKEN if "brief.json" in film.bad else MISSING, film.bad.get("brief.json") or ("it lacks " + ", ".join(lacks) if brief else ""), "Write brief.json (skill kitiki).")
+        add("brief", BROKEN if "brief.json" in film.bad else MISSING, film.bad.get("brief.json") or ("it lacks " + ", ".join(lacks) if brief else ""), "Write brief.json (skill thekitiki).")
 
     # story
     facts, script = film.json("facts.json"), film.lines() if film.has("script.txt") else []
@@ -208,7 +208,7 @@ def main():
     a = ap.parse_args()
     film = Film(a.folder)
     if not film.dir.is_dir():
-        stop(f"There is no folder {a.folder}. A new film: make the folder and write brief.json into it (skill kitiki).")
+        stop(f"There is no folder {a.folder}. A new film: make the folder and write brief.json into it (skill thekitiki).")
     if a.yes:
         brief = film.json("brief.json")
         if brief is None:

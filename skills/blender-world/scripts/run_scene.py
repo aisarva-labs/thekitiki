@@ -41,7 +41,7 @@ CYCLES = {"still": 48, "preview": 24, "full": 128}
 def build(scene_file, shot, fps=24, size=(1080, 1920), lines=(), mode="preview"):
     """Empty Blender, fresh kit, then the scene file's build(ctx). Returns (scene, ctx)."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    for name in [m for m in sys.modules if m == "kit" or m.startswith("kit.") or getattr(sys.modules[m], "__kitiki__", False)]:
+    for name in [m for m in sys.modules if m == "kit" or m.startswith("kit.") or getattr(sys.modules[m], "__thekitiki__", False)]:
         del sys.modules[name]
     scene = bpy.context.scene
     ctx = SimpleNamespace(fps=fps, start=shot["start"], frames=round((shot["end"] - shot["start"]) * fps), width=size[0], height=size[1],
@@ -53,7 +53,7 @@ def build(scene_file, shot, fps=24, size=(1080, 1920), lines=(), mode="preview")
         sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location("scene_" + path.stem, path)
     module = importlib.util.module_from_spec(spec)
-    module.__kitiki__ = True
+    module.__thekitiki__ = True
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     module.build(ctx)

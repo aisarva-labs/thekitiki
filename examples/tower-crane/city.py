@@ -12,7 +12,7 @@ from kit import materials, place
 from kit.mesh import Soup
 from kit.parts import beam, block, boxes, house, panes, railing
 
-__kitiki__ = True        # tells run_scene to load this file afresh for every shot
+__thekitiki__ = True        # tells run_scene to load this file afresh for every shot
 X0, X1, Y0, Y1 = 5., 27., -3., 17.       # outline of the tower
 FLOOR, BASE = 3.4, .25                   # height of a floor, top of the ground slab
 TOP = 30                                 # floors when finished

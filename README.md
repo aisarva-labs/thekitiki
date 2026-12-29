@@ -23,18 +23,18 @@ npx skills add aisarva-labs/thekitiki
 Or download the repository and open it in your agent. From the repository root, check your computer with Python 3.9 or newer. On Windows, use `py` in place of `python3`.
 
 ```sh
-python3 skills/kitiki/scripts/doctor.py --no-draw
+python3 skills/thekitiki/scripts/doctor.py --no-draw
 ```
 
-Exit 2 with “Everything is there” means the tools are present and drawing was skipped. Exit 1 lists what needs fixing. See [setup](skills/kitiki/references/setup.md) for other install options. Only run scenes whose Python code you trust, even for a build check.
+Exit 2 with “Everything is there” means the tools are present and drawing was skipped. Exit 1 lists what needs fixing. See [setup](skills/thekitiki/references/setup.md) for other install options. Only run scenes whose Python code you trust, even for a build check.
 
 Then ask for a film:
 
-> Use kitiki to make a 60-second video about how a tower crane grows with its building.
+> Use thekitiki to make a 60-second video about how a tower crane grows with its building.
 
 ## Skills
 
-- [`kitiki`](skills/kitiki) runs the whole job in order and goes on where it stopped.
+- [`thekitiki`](skills/thekitiki) runs the whole job in order and goes on where it stopped.
 - [`story`](skills/story) finds the story inside a topic, writes it, and has it checked by an agent that did not write it.
 - [`voice-timing`](skills/voice-timing) takes your recording, or makes one, and finds when every word is said.
 - [`blender-world`](skills/blender-world) is the 3D kit: materials, light, cut-open ground, water, camera, one clock for the whole film.
